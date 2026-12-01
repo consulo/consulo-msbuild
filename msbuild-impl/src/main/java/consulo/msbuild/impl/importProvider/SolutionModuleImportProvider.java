@@ -54,6 +54,11 @@ public abstract class SolutionModuleImportProvider implements ModuleImportProvid
         return new SolutionModuleImportContext(project);
     }
 
+    @Override
+    public String getId() {
+        return getSolutionExtension();
+    }
+
     @Nonnull
     @Override
     public LocalizeValue getName() {

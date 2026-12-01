@@ -52,6 +52,11 @@ public class MSBuildModuleImportProvider implements ModuleImportProvider<MSBuild
         return new MSBuildModuleImportContext(project);
     }
 
+    @Override
+    public String getId() {
+        return "msbuild";
+    }
+
     @Nonnull
     @Override
     public LocalizeValue getName() {
