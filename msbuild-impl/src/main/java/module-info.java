@@ -10,6 +10,7 @@ module consulo.msbuild
 	// TODO remove in future
 	requires consulo.ide.impl;
 	requires consulo.module.creation.api;
+	requires consulo.external.system.api;
 	requires consulo.language.editor.api;
 	requires consulo.language.impl;
 	requires consulo.compiler.api;
@@ -27,5 +28,4 @@ module consulo.msbuild
 	// opens to MSBuildStandardResourceProvider
 	exports consulo.msbuild.impl to com.intellij.xml;
 
-	opens consulo.msbuild.impl.importProvider to com.google.gson;
 }

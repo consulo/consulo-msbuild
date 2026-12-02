@@ -6,3 +6,7 @@ module.extension.configuration.label:
     text: 'Configuration:'
 module.extension.executable.label:
     text: 'Executable:'
+link.bundle.choose.title:
+    text: Choose the SDK
+link.bundle.choose.text:
+    text: '{0} can be built with several SDKs. Which one should build it?'
