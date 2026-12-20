@@ -44,7 +44,6 @@ import consulo.project.Project;
 import consulo.util.concurrent.AsyncResult;
 import consulo.util.dataholder.Key;
 import consulo.util.io.FileUtil;
-import consulo.util.lang.function.ThrowableSupplier;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
@@ -58,7 +57,13 @@ import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -368,9 +373,8 @@ public class MSBuildDaemonService implements Disposable {
                     }
 
                     final Module finalModuleByName = moduleByName;
-                    ThrowableSupplier<ModifiableRootModel, RuntimeException> action =
-                        () -> ModuleRootManager.getInstance(finalModuleByName).getModifiableModel();
-                    ModifiableRootModel rootModel = ReadAction.compute(action);
+                    ModifiableRootModel rootModel =
+                        ReadAction.compute(() -> ModuleRootManager.getInstance(finalModuleByName).getModifiableModel());
 
                     rootModel.removeAllLayers(true);
 
